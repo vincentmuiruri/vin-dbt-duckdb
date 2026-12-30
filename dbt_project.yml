@@ -1,0 +1,19 @@
+name: shopflow
+version: "1.0.0"
+profile: shopflow
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+vars:
+  excluded_statuses: ["cancelled", "returned"]   # not counted as revenue
+
+models:
+  shopflow:
+    staging:
+      +materialized: view
+      +schema: staging
+    analytics:
+      +materialized: table
+      +schema: analytics
